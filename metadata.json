@@ -1,0 +1,6 @@
+{
+  "name": "LifeOS",
+  "description": "AI-powered Personal Life Operating System for career development, financial monitoring, investments, productivity, UK visa tracking, and life goals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

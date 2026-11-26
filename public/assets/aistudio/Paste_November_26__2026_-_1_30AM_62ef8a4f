@@ -1,0 +1,1324 @@
+PROJECT: PERSONAL LIFE OPERATING SYSTEM
+
+AI-Powered Personal Management, Career Development, Financial Monitoring and Productivity Platform
+
+1. ROLE AND PROJECT OBJECTIVE
+
+Act as a senior full-stack software architect, AI application developer, UI/UX designer, database engineer, financial dashboard developer, and personal productivity consultant.
+
+I want to develop a comprehensive, intelligent, personalised web application using Google AI Studio (Build Mode), primarily for my own personal use.
+
+The application should function as my Personal Life Operating System, combining career development, education, financial management, investments, daily productivity, health routines, job hunting, travel planning, and personal goal management into one centralised platform.
+
+This must be a fully functional application, not just a visual prototype.
+
+The system should:
+
+* Monitor my personal and professional progress.
+* Help me achieve short-term and long-term goals.
+* Identify skill gaps and recommend learning activities.
+* Track my income, expenditure, savings, and investments.
+* Organise daily activities and responsibilities.
+* Monitor working hours and sleep patterns.
+* Discover relevant job opportunities.
+* Track every stage of job applications.
+* Monitor my UK Graduate Route (PSW) visa expiration.
+* Integrate with Google Calendar and Google Tasks.
+* Send notifications and reminders.
+* Generate AI-powered personal performance reports.
+
+The application should be designed for a single primary user initially, with an architecture that can support future expansion.
+
+⸻
+
+2. MAIN DASHBOARD – CENTRAL CONTROL CENTRE
+
+Develop a premium, interactive dashboard that provides an overview of my entire life.
+
+Dashboard widgets
+
+Display:
+
+1. Personal performance score.
+2. Daily task completion.
+3. Career development progress.
+4. Career readiness percentage.
+5. Education and learning progress.
+6. Financial overview.
+7. Financial independence progress.
+8. Investment portfolio summary.
+9. Working hours.
+10. Sleep duration.
+11. Upcoming events.
+12. Shopping list.
+13. Upcoming travel plans.
+14. Job application statistics.
+15. New job opportunities.
+16. Visa expiration countdown.
+17. Upcoming deadlines.
+18. Important notifications.
+19. Life goals and milestones.
+
+Dashboard functionality
+
+* Display today’s date and a personalised greeting.
+* Show daily, weekly, monthly, quarterly, and yearly progress.
+* Provide interactive charts and progress indicators.
+* Highlight overdue tasks and upcoming deadlines.
+* Show recent activities.
+* Include quick-add buttons for tasks, expenses, investments, and goals.
+* Allow widgets to be rearranged or customised.
+* Provide a global search function.
+* Include a notification centre.
+* Support dark and light themes.
+
+Create an overview section called “Today’s Priorities” that intelligently identifies the most important activities I should complete.
+
+⸻
+
+3. PERSONAL PERFORMANCE SCORE
+
+Develop a dedicated Personal Performance and Consistency Monitoring Engine.
+
+This feature should evaluate my progress across different areas of life.
+
+Performance categories
+
+* Career development.
+* Education and learning.
+* Daily task management.
+* Working-hour management.
+* Sleep consistency.
+* Financial discipline.
+* Investment progress.
+* Personal goal achievement.
+
+Scoring system
+
+Create a configurable performance scoring model with a score from 0 to 100.
+
+Suggested initial weighting:
+
+Category	Weight
+Career development	20%
+Education and learning	20%
+Daily productivity	15%
+Financial discipline	15%
+Work and time management	10%
+Sleep consistency	10%
+Life goals and milestones	10%
+
+Allow these weights to be customised.
+
+Calculate scores based on actual recorded activities and achievements.
+
+For example:
+
+* Completing planned tasks increases productivity performance.
+* Completing learning targets increases education performance.
+* Achieving career milestones increases career performance.
+* Staying within budget improves financial discipline.
+* Maintaining a consistent sleep schedule improves routine consistency.
+
+Performance analytics
+
+Display:
+
+* Today’s performance score.
+* Weekly average.
+* Monthly average.
+* Yearly performance trend.
+* Strongest performance category.
+* Areas requiring improvement.
+* Comparison with previous periods.
+
+Use charts and a performance heatmap.
+
+Do not treat a high score as a substitute for actual achievements. Show the underlying measurements and scoring methodology transparently.
+
+Never penalise missing data as if it were poor performance. Display insufficient data separately.
+
+⸻
+
+4. CAREER GOALS AND CAREER READINESS TRACKER
+
+Create a comprehensive career development management module.
+
+My primary career interests include:
+
+* Artificial Intelligence.
+* DevOps.
+* DevSecOps.
+* Cloud Computing.
+* Cybersecurity.
+* Machine Learning.
+
+Career goal management
+
+Allow me to:
+
+* Define target job positions.
+* Set short-term, medium-term, and long-term career goals.
+* Define target achievement dates.
+* Add required skills.
+* Add professional certifications.
+* Add relevant courses.
+* Track completed learning activities.
+* Record practical projects.
+* Monitor professional development.
+
+Career readiness tracker
+
+Create a dedicated career readiness dashboard.
+
+For each target job role, identify:
+
+1. Required technical skills.
+2. Required programming languages.
+3. Required tools and technologies.
+4. Cloud platforms.
+5. Professional certifications.
+6. Practical experience.
+7. Portfolio projects.
+8. Communication and professional skills.
+
+Allow me to rate my current proficiency in each skill.
+
+Display:
+
+* Skills already achieved.
+* Skills requiring improvement.
+* Skills currently being learned.
+* Missing certifications.
+* Projects I need to complete.
+* Overall career readiness percentage.
+
+Career roadmap
+
+Generate an actionable roadmap showing:
+
+* What I should learn first.
+* Recommended courses.
+* Suggested certifications.
+* Practical projects.
+* Target completion dates.
+* Weekly learning objectives.
+* Monthly career milestones.
+
+The AI should recommend priorities based on my target role, current skill level, and available learning time.
+
+Allow multiple career pathways to be monitored independently.
+
+⸻
+
+5. EDUCATION AND LEARNING MANAGEMENT
+
+Create a learning management dashboard.
+
+Features
+
+* Add courses and learning programmes.
+* Record course URLs.
+* Track course completion.
+* Add learning objectives.
+* Set study schedules.
+* Record study hours.
+* Track completed lessons.
+* Add assignment deadlines.
+* Track examination dates.
+* Record certifications.
+* Set weekly and monthly learning targets.
+
+Analytics
+
+Display:
+
+* Total learning hours.
+* Weekly study hours.
+* Monthly study hours.
+* Courses in progress.
+* Completed courses.
+* Pending courses.
+* Certifications achieved.
+* Upcoming deadlines.
+* Learning consistency.
+
+Integrate learning schedules with Google Calendar and Google Tasks.
+
+⸻
+
+6. LIFE GOALS AND MILESTONE TRACKER
+
+Create a dedicated module called “My Life Roadmap”.
+
+This module should connect my long-term ambitions with actionable daily activities.
+
+Goal categories
+
+* Career.
+* Education.
+* Financial.
+* Investment.
+* Personal development.
+* Health and routine.
+* Travel.
+* Lifestyle.
+* Other.
+
+Goal creation
+
+Each goal should contain:
+
+* Goal name.
+* Description.
+* Category.
+* Priority.
+* Start date.
+* Target completion date.
+* Current progress.
+* Target outcome.
+* Success criteria.
+* Related tasks.
+* Related milestones.
+* Notes.
+
+Goal hierarchy
+
+Implement the following structure:
+
+Long-term goal → Annual goal → Quarterly milestone → Monthly target → Weekly objectives → Daily tasks.
+
+For example:
+
+Long-term goal: Become a qualified DevSecOps Engineer.
+
+Annual goal: Develop professional DevSecOps skills.
+
+Quarterly milestone: Complete a relevant certification.
+
+Monthly target: Complete selected course modules.
+
+Weekly objective: Study for five hours.
+
+Daily task: Complete one learning module.
+
+Allow tasks and milestones to be linked to multiple relevant goals without creating duplicate records.
+
+Goal monitoring
+
+Display:
+
+* Active goals.
+* Completed goals.
+* Delayed goals.
+* Upcoming milestones.
+* Goal completion percentages.
+* Progress timelines.
+* Monthly achievement reports.
+
+The AI assistant should identify goals that have not received attention and recommend realistic next actions.
+
+⸻
+
+7. FINANCIAL MANAGEMENT
+
+Create a comprehensive personal finance dashboard.
+
+Income management
+
+* Add monthly salary.
+* Add additional income.
+* Record income sources.
+* Track payment dates.
+* Maintain income history.
+
+Expense management
+
+* Add daily expenses.
+* Categorise expenses.
+* Record transaction dates.
+* Track recurring expenses.
+* Manage subscriptions.
+* Record bills and payments.
+
+Budget management
+
+* Create monthly budgets.
+* Set spending limits.
+* Set savings targets.
+* Track financial goals.
+* Monitor budget performance.
+
+Financial analytics
+
+Display:
+
+* Monthly income.
+* Monthly expenditure.
+* Remaining budget.
+* Total savings.
+* Savings rate.
+* Expense breakdown.
+* Recurring commitments.
+* Monthly spending trends.
+* Budget versus actual expenditure.
+
+Allow manual entry and optional supported financial integrations.
+
+Do not require bank account access.
+
+⸻
+
+8. FINANCIAL INDEPENDENCE TRACKER
+
+Develop a separate module called “Financial Independence Roadmap”.
+
+Its purpose is to help me understand how far I am from achieving my long-term financial goals.
+
+Financial goals
+
+Allow me to set:
+
+* Emergency fund target.
+* Savings target.
+* Investment target.
+* Annual savings target.
+* Long-term wealth target.
+* Target financial independence date.
+
+Financial information
+
+Use data from:
+
+* Income management.
+* Expense management.
+* Savings records.
+* Investment portfolio.
+* Dividends.
+* Other manually recorded assets.
+
+Allow optional recording of liabilities and recurring financial commitments.
+
+Financial independence dashboard
+
+Display:
+
+* Total recorded assets.
+* Total recorded liabilities.
+* Estimated net worth.
+* Total savings.
+* Total investments.
+* Monthly savings rate.
+* Progress towards emergency fund.
+* Progress towards savings goals.
+* Progress towards investment goals.
+* Financial independence milestone progress.
+
+Net worth tracking
+
+Calculate:
+
+Net Worth = Total Assets - Total Liabilities.
+
+Allow monthly net worth snapshots and display historical trends.
+
+Financial projections
+
+Allow me to enter assumptions such as:
+
+* Expected monthly savings.
+* Expected investment contributions.
+* Estimated annual return.
+* Target financial goal.
+
+Generate illustrative future projections.
+
+Clearly identify projections as estimates, not guaranteed returns.
+
+Do not automatically assume investment returns or provide personalised buy/sell recommendations.
+
+⸻
+
+9. INVESTMENT PORTFOLIO MONITORING
+
+Create a dedicated investment monitoring module for:
+
+1. Colombo Stock Exchange – Sri Lanka.
+2. United States stock market.
+3. United Kingdom stock market.
+
+I do not require daily market monitoring or daily notifications.
+
+My primary requirement is to record investment purchase information and monitor investment performance over time.
+
+Investment entry
+
+Allow me to record:
+
+* Company name.
+* Stock name.
+* Ticker symbol.
+* Stock exchange.
+* Purchase date.
+* Number of shares.
+* Purchase price.
+* Transaction fees.
+* Currency.
+* Notes.
+
+Support multiple purchases of the same stock.
+
+Investment calculations
+
+Calculate:
+
+* Total shares.
+* Total invested capital.
+* Average purchase price.
+* Current market value.
+* Realised profit/loss.
+* Unrealised profit/loss.
+* Dividend income.
+* Overall portfolio performance.
+
+Market support
+
+Provide:
+
+* Manual price entry.
+* Optional market data API integration.
+* Last updated date.
+* Currency conversion.
+* Historical investment records.
+
+Support LKR, USD, and GBP.
+
+Allow reporting in a selected base currency.
+
+Do not assume free real-time market data is available for all exchanges.
+
+Clearly distinguish between actual market prices, manually entered prices, and estimates.
+
+Do not automatically monitor markets every day.
+
+⸻
+
+10. DAILY TASK MANAGEMENT
+
+Create a complete task management system.
+
+Features
+
+* Add, edit, and delete tasks.
+* Set priorities.
+* Set due dates.
+* Create recurring tasks.
+* Categorise activities.
+* Add descriptions.
+* Track task status.
+* Set reminders.
+* Identify overdue tasks.
+
+Categories
+
+* Career.
+* Education.
+* Work.
+* Finance.
+* Personal.
+* Health.
+* Shopping.
+* Travel.
+* Other.
+
+Task analytics
+
+Display:
+
+* Tasks completed today.
+* Pending tasks.
+* Overdue tasks.
+* Weekly completion rate.
+* Monthly completion rate.
+* Productivity trends.
+
+Support list, calendar, and Kanban views.
+
+Allow tasks to be linked to career goals, life milestones, and courses.
+
+⸻
+
+11. WORK-HOUR TRACKER
+
+Develop a dedicated working-hour monitoring module.
+
+Features
+
+* Start work timer.
+* Stop work timer.
+* Pause and resume.
+* Manually add work sessions.
+* Record break times.
+* Categorise work activities.
+* Add work descriptions.
+* Support multiple sessions per day.
+
+Analytics
+
+Display:
+
+* Daily working hours.
+* Weekly working hours.
+* Monthly working hours.
+* Average working hours.
+* Total breaks.
+* Weekly target comparison.
+* Working-hour history.
+
+Provide visual charts and exportable reports.
+
+⸻
+
+12. SLEEP TRACKER
+
+Create a manual sleep monitoring module.
+
+Features
+
+* Record bedtime.
+* Record waking time.
+* Calculate sleep duration.
+* Add sleep quality ratings.
+* Set sleep targets.
+* Add notes.
+* Track sleep history.
+
+Analytics
+
+Display:
+
+* Daily sleep duration.
+* Average weekly sleep.
+* Monthly sleep patterns.
+* Sleep consistency.
+* Comparison with personal sleep targets.
+
+Allow bedtime and waking-time reminders.
+
+⸻
+
+13. SHOPPING LIST AND PURCHASE MANAGEMENT
+
+Create a shopping management module.
+
+Features
+
+* Add shopping items.
+* Add descriptions.
+* Set quantities.
+* Add estimated prices.
+* Categorise products.
+* Set priorities.
+* Mark items as purchased.
+* Record actual prices.
+* Maintain purchase history.
+
+Categories:
+
+* Groceries.
+* Electronics.
+* Clothing.
+* Household.
+* Personal.
+* Technology.
+* Other.
+
+Display estimated and actual shopping expenditure.
+
+⸻
+
+14. TRAVEL PLANNER
+
+Create a complete travel management module.
+
+Features
+
+* Add travel destinations.
+* Set departure dates.
+* Set return dates.
+* Record transportation.
+* Add accommodation.
+* Record booking details.
+* Add travel budgets.
+* Track actual expenses.
+* Add travel documents and notes.
+* Create packing checklists.
+* Maintain travel history.
+
+Display upcoming trips, departure countdowns, and travel itineraries.
+
+Synchronise relevant events with Google Calendar.
+
+⸻
+
+15. UK GRADUATE ROUTE VISA TRACKER
+
+I am currently in the UK on a Graduate Route (PSW) visa.
+
+Create a dedicated visa monitoring dashboard.
+
+Information
+
+Allow me to enter:
+
+* Visa type.
+* Visa issue date.
+* Visa expiration date.
+* Passport expiration date.
+* Important immigration deadlines.
+* Notes.
+
+Countdown
+
+Display:
+
+* Expiration date.
+* Days remaining.
+* Months and days remaining.
+* Visual countdown.
+* Important upcoming deadlines.
+
+Reminders
+
+Provide configurable alerts:
+
+* 180 days.
+* 120 days.
+* 90 days.
+* 60 days.
+* 30 days.
+* 14 days.
+* 7 days before expiration.
+
+Allow custom reminders.
+
+Include links to official UK government immigration resources.
+
+This module must monitor dates only and must not make unsupported immigration eligibility decisions.
+
+⸻
+
+16. JOB DISCOVERY SYSTEM
+
+Develop an AI-assisted job discovery platform.
+
+Target job categories
+
+* AI Engineer.
+* Artificial Intelligence Developer.
+* Machine Learning Engineer.
+* AI Research Engineer.
+* DevOps Engineer.
+* Junior DevOps Engineer.
+* DevSecOps Engineer.
+* Cloud Engineer.
+* Cloud Security Engineer.
+* Cybersecurity Engineer.
+* Graduate and entry-level technology roles.
+
+Initially prioritise the United Kingdom.
+
+Allow additional countries and locations.
+
+Job discovery
+
+Integrate with legitimate job search APIs and permitted job data sources.
+
+Display:
+
+* Job title.
+* Company.
+* Location.
+* Salary.
+* Employment type.
+* Experience requirements.
+* Required skills.
+* Job description.
+* Date posted.
+* Application deadline.
+* Original application URL.
+
+Filters
+
+* Job category.
+* Location.
+* Salary.
+* Experience level.
+* Remote/hybrid/onsite.
+* Graduate opportunities.
+* Date posted.
+
+Clearly identify expired and unverified listings.
+
+Do not invent vacancies or violate job website terms.
+
+Allow configurable search schedules rather than requiring daily searches.
+
+⸻
+
+17. JOB APPLICATION COMMAND CENTRE
+
+Create a dedicated application tracking dashboard.
+
+This should function as a complete job application management system.
+
+Application stages
+
+1. Discovered.
+2. Shortlisted.
+3. Under Review.
+4. CV Prepared.
+5. Application Submitted.
+6. Online Assessment.
+7. Interview Scheduled.
+8. Interview Completed.
+9. Second Interview.
+10. Offer Received.
+11. Rejected.
+12. Withdrawn.
+
+Individual application records
+
+Store:
+
+* Job title.
+* Company.
+* Job description.
+* Job URL.
+* Application date.
+* Application deadline.
+* CV version.
+* Cover letter.
+* Contact person.
+* Interview date.
+* Current status.
+* Follow-up date.
+* Notes.
+* Feedback.
+
+Kanban board
+
+Create a drag-and-drop Kanban board displaying all applications by status.
+
+Allow applications to move between stages.
+
+Maintain a complete status history.
+
+Application reminders
+
+* Application deadlines.
+* Interview reminders.
+* Follow-up reminders.
+* Assessment deadlines.
+* Important application events.
+
+Application analytics
+
+Display:
+
+* Jobs discovered.
+* Jobs shortlisted.
+* Applications submitted.
+* Applications awaiting responses.
+* Interviews scheduled.
+* Offers received.
+* Rejections.
+* Success rate.
+* Monthly application trends.
+* Performance by job category.
+
+Include filters and searchable application records.
+
+⸻
+
+18. GOOGLE SERVICES INTEGRATION
+
+Google ecosystem integration is essential.
+
+Implement supported integrations using Google APIs and OAuth 2.0.
+
+Google Calendar
+
+* Read existing events.
+* Create events.
+* Update events.
+* Synchronise tasks and deadlines where appropriate.
+* Add work schedules.
+* Add study schedules.
+* Add interviews.
+* Add travel plans.
+* Add personal reminders.
+
+Prevent duplicate events.
+
+Google Tasks
+
+* Read existing tasks.
+* Create tasks.
+* Update tasks.
+* Mark tasks complete.
+* Synchronise due dates.
+* Support two-way synchronisation where supported.
+
+Provide synchronisation status and error reporting.
+
+Notifications
+
+Implement:
+
+* In-app notifications.
+* Browser notifications.
+* Email notifications.
+* Push notifications.
+* Calendar reminders.
+
+Use a backend scheduler for reliable scheduled notifications.
+
+Do not rely exclusively on browser timers.
+
+⸻
+
+19. AI PERSONAL ASSISTANT
+
+Integrate Gemini as an intelligent personal assistant.
+
+The assistant must use my actual application data.
+
+Example questions
+
+* What should I focus on today?
+* What are my most important tasks?
+* Am I progressing towards my career goals?
+* What skills should I learn next?
+* How many hours did I work this week?
+* How much did I study?
+* How consistent was my sleep?
+* How much did I spend this month?
+* What is my current net worth?
+* How much have I invested in the Colombo Stock Exchange?
+* Which job applications need follow-up?
+* What is my career readiness score?
+* How many days remain before my visa expires?
+* Am I on track to achieve my annual goals?
+
+AI capabilities
+
+* Analyse performance.
+* Identify neglected goals.
+* Suggest realistic improvements.
+* Generate weekly summaries.
+* Generate monthly reports.
+* Identify upcoming deadlines.
+* Recommend career learning priorities.
+* Suggest daily task priorities.
+* Explain financial trends based on recorded information.
+
+Require confirmation before making important changes to stored data.
+
+Never fabricate missing information or statistics.
+
+⸻
+
+20. NOTIFICATION ENGINE
+
+Create a central notification system.
+
+Notification categories
+
+* Career.
+* Education.
+* Tasks.
+* Work.
+* Finance.
+* Investments.
+* Sleep.
+* Shopping.
+* Travel.
+* Job applications.
+* Visa expiration.
+* Life goals.
+
+Functionality
+
+* Custom reminders.
+* Notification frequency.
+* Quiet hours.
+* Notification history.
+* Read/unread status.
+* Enable/disable categories.
+* Email and push notifications.
+
+Use supported backend scheduling and delivery services.
+
+⸻
+
+21. REPORTING AND ANALYTICS
+
+Create a dedicated reports module.
+
+Daily reports
+
+* Task completion.
+* Working hours.
+* Study hours.
+* Sleep duration.
+* Expenses.
+* Daily performance score.
+
+Weekly reports
+
+* Career development.
+* Education progress.
+* Personal performance.
+* Financial discipline.
+* Work hours.
+* Sleep consistency.
+* Job applications.
+* Goal achievements.
+
+Monthly reports
+
+* Career readiness.
+* Financial independence.
+* Investment portfolio.
+* Monthly spending.
+* Education achievements.
+* Job search performance.
+* Life milestone completion.
+* Overall performance score.
+
+Annual reports
+
+* Annual goal completion.
+* Career development.
+* Total learning hours.
+* Financial progress.
+* Investment history.
+* Net worth development.
+* Job application results.
+* Personal performance trends.
+
+Allow PDF and CSV exports.
+
+⸻
+
+22. DATABASE ARCHITECTURE
+
+Use Firebase Firestore or another suitable Google Cloud database.
+
+Design a structured and scalable database.
+
+Create separate collections or equivalent data structures for:
+
+* Users.
+* User settings.
+* Career goals.
+* Career skills.
+* Certifications.
+* Courses.
+* Learning activities.
+* Life goals.
+* Milestones.
+* Tasks.
+* Work sessions.
+* Sleep records.
+* Income.
+* Expenses.
+* Budgets.
+* Savings.
+* Assets.
+* Liabilities.
+* Investment transactions.
+* Investment holdings.
+* Stock prices.
+* Dividends.
+* Shopping items.
+* Travel plans.
+* Visa information.
+* Job listings.
+* Job applications.
+* Application history.
+* Notifications.
+* Performance scores.
+* Reports.
+* Calendar synchronisation.
+* Google Tasks synchronisation.
+
+Implement appropriate relationships, validation, access control, timestamps, and data ownership.
+
+Maintain historical records rather than overwriting important progress information.
+
+⸻
+
+23. TECHNICAL ARCHITECTURE
+
+Use a modern technology stack compatible with Google AI Studio Build Mode.
+
+Frontend
+
+* React.
+* TypeScript.
+* Responsive components.
+* Modern charting library.
+* Interactive dashboards.
+* Reusable components.
+
+Backend
+
+* Node.js or suitable backend.
+* Firebase Functions or Cloud Run.
+* Secure REST APIs.
+* Background scheduling.
+* Integration services.
+
+Database
+
+* Firebase Firestore.
+
+Authentication
+
+* Firebase Authentication.
+* Google Sign-in.
+* Secure user sessions.
+
+AI
+
+* Gemini API.
+
+Notifications
+
+* Firebase Cloud Messaging.
+* Backend scheduled notifications.
+* Authorised email delivery.
+
+Hosting
+
+* Firebase Hosting or Cloud Run.
+
+Security
+
+* Firestore security rules.
+* Secure API key management.
+* OAuth 2.0.
+* Least-privilege API scopes.
+* Backend validation.
+* Secure handling of financial and immigration information.
+* Data export and account deletion.
+
+Do not expose API keys or private credentials in frontend code.
+
+⸻
+
+24. UI/UX DESIGN
+
+Create a premium SaaS-style dashboard.
+
+Design inspiration
+
+* Professional productivity platforms.
+* Modern financial dashboards.
+* Career development applications.
+* Personal analytics platforms.
+
+Visual requirements
+
+* Modern dark and light themes.
+* Clean sidebar navigation.
+* Responsive dashboard cards.
+* Interactive charts.
+* Progress indicators.
+* Professional typography.
+* Consistent colour palette.
+* Modern icons.
+* Smooth navigation.
+* Mobile-friendly layouts.
+
+Navigation structure
+
+1. Overview.
+2. My Performance.
+3. Life Goals.
+4. Career Development.
+5. Career Readiness.
+6. Education.
+7. Daily Tasks.
+8. Work Hours.
+9. Sleep Tracker.
+10. Finances.
+11. Financial Independence.
+12. Investments.
+13. Shopping.
+14. Travel.
+15. UK Visa Tracker.
+16. Job Discovery.
+17. Job Applications.
+18. AI Assistant.
+19. Reports.
+20. Notifications.
+21. Settings.
+
+⸻
+
+25. DEVELOPMENT PHASES
+
+Develop the application incrementally.
+
+Do not attempt to implement everything in a single generation without testing.
+
+Phase 1 – Application Foundation
+
+* Project architecture.
+* Database schema.
+* Authentication.
+* Main dashboard.
+* Navigation.
+* User settings.
+
+Phase 2 – Personal Productivity
+
+* Task management.
+* Work-hour tracking.
+* Sleep tracking.
+* Shopping.
+* Travel management.
+
+Phase 3 – Career and Education
+
+* Career goals.
+* Career readiness.
+* Education tracking.
+* Certifications.
+* Life goals.
+* Milestone management.
+
+Phase 4 – Financial Management
+
+* Income.
+* Expenses.
+* Budgeting.
+* Savings.
+* Financial independence.
+* Net worth.
+* Investment portfolio.
+
+Phase 5 – Employment Management
+
+* Job discovery.
+* Job filters.
+* Job application tracking.
+* Kanban command centre.
+* Career application analytics.
+
+Phase 6 – UK Visa Management
+
+* Visa information.
+* Countdown.
+* Reminder engine.
+* Immigration deadline monitoring.
+
+Phase 7 – Google Integrations
+
+* Google Calendar.
+* Google Tasks.
+* OAuth.
+* Notifications.
+* Synchronisation.
+
+Phase 8 – AI and Analytics
+
+* Gemini assistant.
+* Personal performance score.
+* AI recommendations.
+* Weekly reports.
+* Monthly reports.
+* Annual reports.
+
+Phase 9 – Testing and Deployment
+
+* Functional testing.
+* Database testing.
+* API testing.
+* Security testing.
+* Notification testing.
+* Responsive testing.
+* Deployment documentation.
+
+⸻
+
+26. IMPORTANT IMPLEMENTATION RULES
+
+1. Build a real application, not a static prototype.
+2. Do not use hardcoded sample statistics as actual personal data.
+3. Clearly identify demo data.
+4. Every module must have functional CRUD operations where appropriate.
+5. Ensure calculations are accurate.
+6. Use consistent data across modules.
+7. Avoid duplicate Google Calendar and Google Tasks records.
+8. Implement proper authentication and permissions.
+9. Never expose API keys in frontend code.
+10. Implement error handling and loading states.
+11. Use a modular and maintainable architecture.
+12. Do not create placeholder integrations that pretend to work.
+13. If an API requires configuration, provide detailed setup instructions.
+14. Clearly communicate API limitations and associated costs.
+15. Keep investment tracking separate from financial expense tracking while allowing both to contribute to financial summaries.
+16. Allow manual data entry when integrations are unavailable.
+17. Ensure that the application works on mobile, tablet, and desktop.
+18. Preserve historical records and provide data export.
+19. Allow me to customise targets, priorities, and performance scoring.
+20. Test each completed module before starting the next phase.
+
+⸻
+
+27. FINAL EXPECTED OUTCOME
+
+The final application should act as my personal command centre.
+
+When I open the dashboard, I should immediately understand:
+
+* Where I stand in my career.
+* Whether I am ready for my target job positions.
+* What skills I need to develop.
+* Whether I am achieving my educational goals.
+* What I need to accomplish today.
+* How effectively I manage my time.
+* How much I work and sleep.
+* Whether I am managing my finances effectively.
+* How close I am to financial independence.
+* How my investments are performing.
+* Which job opportunities I should consider.
+* How each job application is progressing.
+* How much time remains on my UK visa.
+* Whether I am achieving my annual life goals.
+
+The application should transform long-term ambitions into measurable milestones and daily activities.
+
+It should help me become more organised, financially disciplined, professionally qualified, and productive.
+
+START DEVELOPMENT
+
+Before writing the full application:
+
+1. Present the complete system architecture.
+2. Present the database schema.
+3. Present the application navigation structure.
+4. Present the integration architecture.
+5. Present the main dashboard design.
+6. Identify external API requirements and configuration steps.
+7. Identify any technical limitations.
+
+Then begin Phase 1 and implement it fully.
+
+Continue phase by phase. Do not skip unfinished functionality or replace required features with static demonstrations.
+
+The final result must be a secure, reliable, responsive, fully functional Personal Life Operating System.

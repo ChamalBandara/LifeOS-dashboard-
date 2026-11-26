@@ -1,0 +1,584 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny all reads and writes by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- GLOBAL PRIMITIVE HELPERS ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isOptStr(data, key, maxLen) {
+      return !(key in data) || data[key] == null || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isOptInt(data, key, minVal, maxVal) {
+      return !(key in data) || data[key] == null || (data[key] is int && data[key] >= minVal && data[key] <= maxVal);
+    }
+
+    function isOptNum(data, key, minVal, maxVal) {
+      return !(key in data) || data[key] == null || ((data[key] is int || data[key] is float) && data[key] >= minVal && data[key] <= maxVal);
+    }
+
+    function isOptBool(data, key) {
+      return !(key in data) || data[key] == null || data[key] is bool;
+    }
+
+    function isCurrency(val) {
+      return val in ['GBP', 'USD', 'LKR'];
+    }
+
+    // --- ENTITY VALIDATION BLUEPRINTS ---
+
+    function isValidUserProfile(data, userId) {
+      return data.userId == userId &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+             isOptStr(data, 'email', 200) &&
+             isCurrency(data.baseCurrency) &&
+             data.darkMode is bool &&
+             isOptInt(data, 'careerWeight', 0, 100) &&
+             isOptInt(data, 'educationWeight', 0, 100) &&
+             isOptInt(data, 'productivityWeight', 0, 100) &&
+             isOptInt(data, 'financeWeight', 0, 100) &&
+             isOptInt(data, 'workWeight', 0, 100) &&
+             isOptInt(data, 'sleepWeight', 0, 100) &&
+             isOptInt(data, 'goalsWeight', 0, 100) &&
+             isOptInt(data, 'dailyWorkTargetMinutes', 60, 1440) &&
+             isOptInt(data, 'dailySleepTargetMinutes', 180, 960) &&
+             isOptNum(data, 'emergencyFundTarget', 0, 1000000000) &&
+             isOptNum(data, 'savingsTarget', 0, 1000000000) &&
+             isOptNum(data, 'investmentTarget', 0, 1000000000) &&
+             isOptNum(data, 'wealthTarget', 0, 10000000000) &&
+             isOptStr(data, 'fiTargetDate', 32) &&
+             isOptBool(data, 'quietHoursEnabled') &&
+             (!('hiddenWidgets' in data) || data.hiddenWidgets == null || (data.hiddenWidgets is list && data.hiddenWidgets.size() <= 25 && (data.hiddenWidgets.size() == 0 || data.hiddenWidgets[0] is string))) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidTaskItem(data, userId) {
+      return data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             isOptStr(data, 'description', 1000) &&
+             data.category in ['CAREER', 'EDUCATION', 'WORK', 'FINANCE', 'PERSONAL', 'HEALTH', 'SHOPPING', 'TRAVEL', 'OTHER'] &&
+             data.priority in ['LOW', 'MEDIUM', 'HIGH', 'URGENT'] &&
+             data.status in ['TODO', 'IN_PROGRESS', 'DONE'] &&
+             isOptInt(data, 'dueDateMs', 0, 9000000000000) &&
+             (!('recurrence' in data) || data.recurrence in ['NONE', 'DAILY', 'WEEKLY', 'MONTHLY']) &&
+             isOptStr(data, 'linkedGoalId', 128) &&
+             isOptBool(data, 'reminderEnabled') &&
+             isOptBool(data, 'calendarSynced') &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidWorkSession(data, userId) {
+      return data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 64 &&
+             isOptInt(data, 'startTimeMs', 0, 9000000000000) &&
+             isOptInt(data, 'endTimeMs', 0, 9000000000000) &&
+             data.durationMinutes is int && data.durationMinutes >= 1 && data.durationMinutes <= 1440 &&
+             isOptInt(data, 'breakMinutes', 0, 720) &&
+             isOptStr(data, 'notes', 1000) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSleepRecord(data, userId) {
+      return data.userId == userId &&
+             data.dateLabel is string && data.dateLabel.size() >= 4 && data.dateLabel.size() <= 32 &&
+             isOptInt(data, 'bedtimeMs', 0, 9000000000000) &&
+             isOptInt(data, 'wakeTimeMs', 0, 9000000000000) &&
+             data.durationMinutes is int && data.durationMinutes >= 30 && data.durationMinutes <= 1440 &&
+             data.qualityRating is int && data.qualityRating >= 1 && data.qualityRating <= 5 &&
+             isOptStr(data, 'notes', 1000) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidShoppingItem(data, userId) {
+      return data.userId == userId &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 140 &&
+             isOptStr(data, 'description', 500) &&
+             data.category in ['GROCERIES', 'ELECTRONICS', 'CLOTHING', 'HOUSEHOLD', 'PERSONAL', 'TECHNOLOGY', 'OTHER'] &&
+             (!('priority' in data) || data.priority in ['LOW', 'MEDIUM', 'HIGH']) &&
+             data.quantity is int && data.quantity >= 1 && data.quantity <= 9999 &&
+             isOptNum(data, 'estimatedPrice', 0, 100000000) &&
+             isOptNum(data, 'actualPrice', 0, 100000000) &&
+             (!('currency' in data) || isCurrency(data.currency)) &&
+             data.purchased is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidTravelPlan(data, userId) {
+      return data.userId == userId &&
+             data.destination is string && data.destination.size() >= 1 && data.destination.size() <= 140 &&
+             data.departureDateMs is int && data.departureDateMs >= 0 && data.departureDateMs <= 9000000000000 &&
+             isOptInt(data, 'returnDateMs', 0, 9000000000000) &&
+             isOptStr(data, 'transport', 200) &&
+             isOptStr(data, 'accommodation', 200) &&
+             isOptStr(data, 'bookingRef', 120) &&
+             isOptNum(data, 'budget', 0, 100000000) &&
+             isOptNum(data, 'actualSpent', 0, 100000000) &&
+             (!('currency' in data) || isCurrency(data.currency)) &&
+             isOptStr(data, 'packingNotes', 1500) &&
+             isOptStr(data, 'notes', 1500) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCareerGoal(data, userId) {
+      return data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.targetRole is string && data.targetRole.size() >= 1 && data.targetRole.size() <= 120 &&
+             data.horizon in ['SHORT', 'MEDIUM', 'LONG'] &&
+             isOptStr(data, 'domain', 80) &&
+             isOptInt(data, 'targetDateMs', 0, 9000000000000) &&
+             data.progressPercent is int && data.progressPercent >= 0 && data.progressPercent <= 100 &&
+             isOptStr(data, 'certificationTarget', 200) &&
+             isOptStr(data, 'projectTarget', 200) &&
+             data.status in ['ACTIVE', 'COMPLETED', 'DELAYED'] &&
+             isOptStr(data, 'notes', 1500) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCareerSkill(data, userId) {
+      return data.userId == userId &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+             data.targetRole is string && data.targetRole.size() >= 1 && data.targetRole.size() <= 120 &&
+             data.dimension in ['TECHNICAL', 'LANGUAGE', 'TOOL', 'CLOUD', 'CERTIFICATION', 'EXPERIENCE', 'PROJECT', 'COMMUNICATION'] &&
+             data.currentProficiency is int && data.currentProficiency >= 0 && data.currentProficiency <= 100 &&
+             isOptInt(data, 'targetProficiency', 0, 100) &&
+             data.status in ['ACHIEVED', 'LEARNING', 'NEEDS_IMPROVEMENT'] &&
+             isOptStr(data, 'notes', 1000) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCourseItem(data, userId) {
+      return data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             isOptStr(data, 'provider', 120) &&
+             isOptStr(data, 'url', 500) &&
+             data.status in ['PENDING', 'IN_PROGRESS', 'COMPLETED'] &&
+             data.completedLessons is int && data.completedLessons >= 0 && data.completedLessons <= 10000 &&
+             data.totalLessons is int && data.totalLessons >= 1 && data.totalLessons <= 10000 &&
+             isOptNum(data, 'studyHoursLogged', 0, 50000) &&
+             isOptNum(data, 'weeklyTargetHours', 0, 168) &&
+             isOptInt(data, 'deadlineMs', 0, 9000000000000) &&
+             isOptStr(data, 'certificationName', 160) &&
+             isOptBool(data, 'certified') &&
+             isOptStr(data, 'notes', 1500) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidLifeGoal(data, userId) {
+      return data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             isOptStr(data, 'description', 1500) &&
+             data.category in ['CAREER', 'EDUCATION', 'FINANCIAL', 'INVESTMENT', 'PERSONAL', 'HEALTH', 'TRAVEL', 'LIFESTYLE', 'OTHER'] &&
+             data.level in ['LONG_TERM', 'ANNUAL', 'QUARTERLY', 'MONTHLY', 'WEEKLY'] &&
+             (!('priority' in data) || data.priority in ['LOW', 'MEDIUM', 'HIGH']) &&
+             isOptInt(data, 'startDateMs', 0, 9000000000000) &&
+             isOptInt(data, 'targetDateMs', 0, 9000000000000) &&
+             data.progressPercent is int && data.progressPercent >= 0 && data.progressPercent <= 100 &&
+             isOptStr(data, 'targetOutcome', 500) &&
+             isOptStr(data, 'successCriteria', 500) &&
+             isOptStr(data, 'parentGoalId', 128) &&
+             data.status in ['ACTIVE', 'COMPLETED', 'DELAYED'] &&
+             isOptStr(data, 'notes', 1500) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidFinanceTransaction(data, userId) {
+      return data.userId == userId &&
+             data.txType in ['INCOME', 'EXPENSE', 'SAVING', 'BUDGET'] &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 64 &&
+             (data.amount is int || data.amount is float) && data.amount >= 0 && data.amount <= 10000000000 &&
+             isCurrency(data.currency) &&
+             data.dateMs is int && data.dateMs >= 0 && data.dateMs <= 9000000000000 &&
+             isOptBool(data, 'recurring') &&
+             isOptBool(data, 'subscription') &&
+             isOptStr(data, 'notes', 1000) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidNetWorthItem(data, userId) {
+      return data.userId == userId &&
+             data.itemType in ['ASSET', 'LIABILITY', 'SNAPSHOT'] &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 140 &&
+             isOptStr(data, 'category', 64) &&
+             (data.amount is int || data.amount is float) && data.amount >= -10000000000 && data.amount <= 10000000000 &&
+             isCurrency(data.currency) &&
+             data.recordedDateMs is int && data.recordedDateMs >= 0 && data.recordedDateMs <= 9000000000000 &&
+             isOptStr(data, 'notes', 1000) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidInvestmentHolding(data, userId) {
+      return data.userId == userId &&
+             data.companyName is string && data.companyName.size() >= 1 && data.companyName.size() <= 140 &&
+             isOptStr(data, 'stockName', 140) &&
+             data.ticker is string && data.ticker.size() >= 1 && data.ticker.size() <= 24 &&
+             data.exchange in ['CSE', 'US', 'UK'] &&
+             isOptInt(data, 'purchaseDateMs', 0, 9000000000000) &&
+             (data.shares is int || data.shares is float) && data.shares > 0 && data.shares <= 100000000 &&
+             (data.averageBuyPrice is int || data.averageBuyPrice is float) && data.averageBuyPrice >= 0 && data.averageBuyPrice <= 100000000 &&
+             (data.currentPrice is int || data.currentPrice is float) && data.currentPrice >= 0 && data.currentPrice <= 100000000 &&
+             data.priceSource in ['MANUAL', 'API', 'ESTIMATE'] &&
+             isOptNum(data, 'transactionFees', 0, 100000000) &&
+             isOptNum(data, 'dividendsReceived', 0, 100000000) &&
+             isOptNum(data, 'realisedPnl', -100000000, 100000000) &&
+             isCurrency(data.currency) &&
+             isOptInt(data, 'priceUpdatedAtMs', 0, 9000000000000) &&
+             isOptStr(data, 'notes', 1000) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidJobApplication(data, userId) {
+      return data.userId == userId &&
+             data.jobTitle is string && data.jobTitle.size() >= 1 && data.jobTitle.size() <= 160 &&
+             data.company is string && data.company.size() >= 1 && data.company.size() <= 140 &&
+             isOptStr(data, 'category', 80) &&
+             isOptStr(data, 'location', 120) &&
+             data.workMode in ['REMOTE', 'HYBRID', 'ONSITE'] &&
+             isOptStr(data, 'salaryText', 80) &&
+             isOptStr(data, 'experienceLevel', 64) &&
+             isOptStr(data, 'jobUrl', 500) &&
+             isOptStr(data, 'jobDescription', 3000) &&
+             data.stage in ['DISCOVERED', 'SHORTLISTED', 'UNDER_REVIEW', 'CV_PREPARED', 'SUBMITTED', 'ASSESSMENT', 'INTERVIEW_SCHEDULED', 'INTERVIEW_COMPLETED', 'SECOND_INTERVIEW', 'OFFER', 'REJECTED', 'WITHDRAWN'] &&
+             isOptInt(data, 'applicationDateMs', 0, 9000000000000) &&
+             isOptInt(data, 'deadlineMs', 0, 9000000000000) &&
+             isOptInt(data, 'interviewDateMs', 0, 9000000000000) &&
+             isOptInt(data, 'followUpDateMs', 0, 9000000000000) &&
+             isOptStr(data, 'cvVersion', 80) &&
+             isOptStr(data, 'contactPerson', 120) &&
+             isOptBool(data, 'verified') &&
+             isOptStr(data, 'notes', 1500) &&
+             isOptStr(data, 'feedback', 1500) &&
+             isOptStr(data, 'stageHistory', 3000) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidVisaRecord(data, userId) {
+      return data.userId == userId &&
+             data.visaType is string && data.visaType.size() >= 1 && data.visaType.size() <= 120 &&
+             isOptInt(data, 'issueDateMs', 0, 9000000000000) &&
+             data.expiryDateMs is int && data.expiryDateMs >= 0 && data.expiryDateMs <= 9000000000000 &&
+             isOptInt(data, 'passportExpiryMs', 0, 9000000000000) &&
+             isOptStr(data, 'alertDaysCsv', 120) &&
+             isOptStr(data, 'customDeadlineTitle', 160) &&
+             isOptInt(data, 'customDeadlineDateMs', 0, 9000000000000) &&
+             isOptStr(data, 'notes', 1500) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAppNotification(data, userId) {
+      return data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.body is string && data.body.size() >= 1 && data.body.size() <= 600 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 48 &&
+             data.read is bool &&
+             (!('priority' in data) || data.priority in ['LOW', 'NORMAL', 'HIGH']) &&
+             isOptInt(data, 'scheduledForMs', 0, 9000000000000) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // --- USER ROOT & SUBCOLLECTIONS ---
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'baseCurrency', 'darkMode', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'email', 'baseCurrency', 'darkMode',
+                         'careerWeight', 'educationWeight', 'productivityWeight', 'financeWeight',
+                         'workWeight', 'sleepWeight', 'goalsWeight',
+                         'dailyWorkTargetMinutes', 'dailySleepTargetMinutes',
+                         'emergencyFundTarget', 'savingsTarget', 'investmentTarget', 'wealthTarget',
+                         'fiTargetDate', 'quietHoursEnabled', 'hiddenWidgets', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'email', 'baseCurrency', 'darkMode',
+                         'careerWeight', 'educationWeight', 'productivityWeight', 'financeWeight',
+                         'workWeight', 'sleepWeight', 'goalsWeight',
+                         'dailyWorkTargetMinutes', 'dailySleepTargetMinutes',
+                         'emergencyFundTarget', 'savingsTarget', 'investmentTarget', 'wealthTarget',
+                         'fiTargetDate', 'quietHoursEnabled', 'hiddenWidgets', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /tasks/{taskId} {
+        allow get: if isOwner(userId) && isValidId(taskId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(taskId) &&
+                         incoming().keys().hasAll(['userId', 'title', 'category', 'priority', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'description', 'category', 'priority', 'status', 'dueDateMs', 'recurrence', 'linkedGoalId', 'reminderEnabled', 'calendarSynced', 'createdAt', 'updatedAt']) &&
+                         isValidTaskItem(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(taskId) &&
+                         isValidTaskItem(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'category', 'priority', 'status', 'dueDateMs', 'recurrence', 'linkedGoalId', 'reminderEnabled', 'calendarSynced', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(taskId);
+      }
+
+      match /workSessions/{sessionId} {
+        allow get: if isOwner(userId) && isValidId(sessionId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(sessionId) &&
+                         incoming().keys().hasAll(['userId', 'title', 'category', 'durationMinutes', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'category', 'startTimeMs', 'endTimeMs', 'durationMinutes', 'breakMinutes', 'notes', 'createdAt', 'updatedAt']) &&
+                         isValidWorkSession(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(sessionId) &&
+                         isValidWorkSession(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'category', 'startTimeMs', 'endTimeMs', 'durationMinutes', 'breakMinutes', 'notes', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(sessionId);
+      }
+
+      match /sleepRecords/{recordId} {
+        allow get: if isOwner(userId) && isValidId(recordId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(recordId) &&
+                         incoming().keys().hasAll(['userId', 'dateLabel', 'durationMinutes', 'qualityRating', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'dateLabel', 'bedtimeMs', 'wakeTimeMs', 'durationMinutes', 'qualityRating', 'notes', 'createdAt', 'updatedAt']) &&
+                         isValidSleepRecord(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(recordId) &&
+                         isValidSleepRecord(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['dateLabel', 'bedtimeMs', 'wakeTimeMs', 'durationMinutes', 'qualityRating', 'notes', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(recordId);
+      }
+
+      match /shoppingItems/{itemId} {
+        allow get: if isOwner(userId) && isValidId(itemId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(itemId) &&
+                         incoming().keys().hasAll(['userId', 'name', 'category', 'quantity', 'purchased', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'name', 'description', 'category', 'priority', 'quantity', 'estimatedPrice', 'actualPrice', 'currency', 'purchased', 'createdAt', 'updatedAt']) &&
+                         isValidShoppingItem(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(itemId) &&
+                         isValidShoppingItem(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'category', 'priority', 'quantity', 'estimatedPrice', 'actualPrice', 'currency', 'purchased', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(itemId);
+      }
+
+      match /travelPlans/{tripId} {
+        allow get: if isOwner(userId) && isValidId(tripId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(tripId) &&
+                         incoming().keys().hasAll(['userId', 'destination', 'departureDateMs', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'destination', 'departureDateMs', 'returnDateMs', 'transport', 'accommodation', 'bookingRef', 'budget', 'actualSpent', 'currency', 'packingNotes', 'notes', 'createdAt', 'updatedAt']) &&
+                         isValidTravelPlan(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(tripId) &&
+                         isValidTravelPlan(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['destination', 'departureDateMs', 'returnDateMs', 'transport', 'accommodation', 'bookingRef', 'budget', 'actualSpent', 'currency', 'packingNotes', 'notes', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(tripId);
+      }
+
+      match /careerGoals/{goalId} {
+        allow get: if isOwner(userId) && isValidId(goalId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(goalId) &&
+                         incoming().keys().hasAll(['userId', 'title', 'targetRole', 'horizon', 'progressPercent', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'targetRole', 'horizon', 'domain', 'targetDateMs', 'progressPercent', 'certificationTarget', 'projectTarget', 'status', 'notes', 'createdAt', 'updatedAt']) &&
+                         isValidCareerGoal(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(goalId) &&
+                         isValidCareerGoal(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'targetRole', 'horizon', 'domain', 'targetDateMs', 'progressPercent', 'certificationTarget', 'projectTarget', 'status', 'notes', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(goalId);
+      }
+
+      match /careerSkills/{skillId} {
+        allow get: if isOwner(userId) && isValidId(skillId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(skillId) &&
+                         incoming().keys().hasAll(['userId', 'name', 'targetRole', 'dimension', 'currentProficiency', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'name', 'targetRole', 'dimension', 'currentProficiency', 'targetProficiency', 'status', 'notes', 'createdAt', 'updatedAt']) &&
+                         isValidCareerSkill(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(skillId) &&
+                         isValidCareerSkill(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['name', 'targetRole', 'dimension', 'currentProficiency', 'targetProficiency', 'status', 'notes', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(skillId);
+      }
+
+      match /courses/{courseId} {
+        allow get: if isOwner(userId) && isValidId(courseId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(courseId) &&
+                         incoming().keys().hasAll(['userId', 'title', 'status', 'completedLessons', 'totalLessons', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'provider', 'url', 'status', 'completedLessons', 'totalLessons', 'studyHoursLogged', 'weeklyTargetHours', 'deadlineMs', 'certificationName', 'certified', 'notes', 'createdAt', 'updatedAt']) &&
+                         isValidCourseItem(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(courseId) &&
+                         isValidCourseItem(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'provider', 'url', 'status', 'completedLessons', 'totalLessons', 'studyHoursLogged', 'weeklyTargetHours', 'deadlineMs', 'certificationName', 'certified', 'notes', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(courseId);
+      }
+
+      match /lifeGoals/{goalId} {
+        allow get: if isOwner(userId) && isValidId(goalId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(goalId) &&
+                         incoming().keys().hasAll(['userId', 'title', 'category', 'level', 'progressPercent', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'description', 'category', 'level', 'priority', 'startDateMs', 'targetDateMs', 'progressPercent', 'targetOutcome', 'successCriteria', 'parentGoalId', 'status', 'notes', 'createdAt', 'updatedAt']) &&
+                         isValidLifeGoal(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(goalId) &&
+                         isValidLifeGoal(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'category', 'level', 'priority', 'startDateMs', 'targetDateMs', 'progressPercent', 'targetOutcome', 'successCriteria', 'parentGoalId', 'status', 'notes', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(goalId);
+      }
+
+      match /transactions/{txId} {
+        allow get: if isOwner(userId) && isValidId(txId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(txId) &&
+                         incoming().keys().hasAll(['userId', 'txType', 'title', 'category', 'amount', 'currency', 'dateMs', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'txType', 'title', 'category', 'amount', 'currency', 'dateMs', 'recurring', 'subscription', 'notes', 'createdAt', 'updatedAt']) &&
+                         isValidFinanceTransaction(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(txId) &&
+                         isValidFinanceTransaction(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['txType', 'title', 'category', 'amount', 'currency', 'dateMs', 'recurring', 'subscription', 'notes', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(txId);
+      }
+
+      match /netWorthItems/{itemId} {
+        allow get: if isOwner(userId) && isValidId(itemId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(itemId) &&
+                         incoming().keys().hasAll(['userId', 'itemType', 'name', 'amount', 'currency', 'recordedDateMs', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'itemType', 'name', 'category', 'amount', 'currency', 'recordedDateMs', 'notes', 'createdAt', 'updatedAt']) &&
+                         isValidNetWorthItem(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(itemId) &&
+                         isValidNetWorthItem(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['itemType', 'name', 'category', 'amount', 'currency', 'recordedDateMs', 'notes', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(itemId);
+      }
+
+      match /investments/{investmentId} {
+        allow get: if isOwner(userId) && isValidId(investmentId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(investmentId) &&
+                         incoming().keys().hasAll(['userId', 'companyName', 'ticker', 'exchange', 'shares', 'averageBuyPrice', 'currentPrice', 'priceSource', 'currency', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'companyName', 'stockName', 'ticker', 'exchange', 'purchaseDateMs', 'shares', 'averageBuyPrice', 'currentPrice', 'priceSource', 'transactionFees', 'dividendsReceived', 'realisedPnl', 'currency', 'priceUpdatedAtMs', 'notes', 'createdAt', 'updatedAt']) &&
+                         isValidInvestmentHolding(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(investmentId) &&
+                         isValidInvestmentHolding(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['companyName', 'stockName', 'ticker', 'exchange', 'purchaseDateMs', 'shares', 'averageBuyPrice', 'currentPrice', 'priceSource', 'transactionFees', 'dividendsReceived', 'realisedPnl', 'currency', 'priceUpdatedAtMs', 'notes', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(investmentId);
+      }
+
+      match /jobApplications/{appId} {
+        allow get: if isOwner(userId) && isValidId(appId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(appId) &&
+                         incoming().keys().hasAll(['userId', 'jobTitle', 'company', 'stage', 'workMode', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'jobTitle', 'company', 'category', 'location', 'workMode', 'salaryText', 'experienceLevel', 'jobUrl', 'jobDescription', 'stage', 'applicationDateMs', 'deadlineMs', 'interviewDateMs', 'followUpDateMs', 'cvVersion', 'contactPerson', 'verified', 'notes', 'feedback', 'stageHistory', 'createdAt', 'updatedAt']) &&
+                         isValidJobApplication(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(appId) &&
+                         isValidJobApplication(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['jobTitle', 'company', 'category', 'location', 'workMode', 'salaryText', 'experienceLevel', 'jobUrl', 'jobDescription', 'stage', 'applicationDateMs', 'deadlineMs', 'interviewDateMs', 'followUpDateMs', 'cvVersion', 'contactPerson', 'verified', 'notes', 'feedback', 'stageHistory', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(appId);
+      }
+
+      match /visaRecords/{visaId} {
+        allow get: if isOwner(userId) && isValidId(visaId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(visaId) &&
+                         incoming().keys().hasAll(['userId', 'visaType', 'expiryDateMs', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'visaType', 'issueDateMs', 'expiryDateMs', 'passportExpiryMs', 'alertDaysCsv', 'customDeadlineTitle', 'customDeadlineDateMs', 'notes', 'createdAt', 'updatedAt']) &&
+                         isValidVisaRecord(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(visaId) &&
+                         isValidVisaRecord(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['visaType', 'issueDateMs', 'expiryDateMs', 'passportExpiryMs', 'alertDaysCsv', 'customDeadlineTitle', 'customDeadlineDateMs', 'notes', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(visaId);
+      }
+
+      match /notifications/{notifId} {
+        allow get: if isOwner(userId) && isValidId(notifId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(notifId) &&
+                         incoming().keys().hasAll(['userId', 'title', 'body', 'category', 'read', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'body', 'category', 'read', 'priority', 'scheduledForMs', 'createdAt', 'updatedAt']) &&
+                         isValidAppNotification(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(notifId) &&
+                         isValidAppNotification(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'body', 'category', 'read', 'priority', 'scheduledForMs', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(notifId);
+      }
+    }
+  }
+}

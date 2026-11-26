@@ -1,0 +1,416 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Primary user profile, dashboard customization, performance weights, and financial independence targets.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "baseCurrency": { "type": "string", "enum": ["GBP", "USD", "LKR"] },
+        "darkMode": { "type": "boolean" },
+        "careerWeight": { "type": "integer" },
+        "educationWeight": { "type": "integer" },
+        "productivityWeight": { "type": "integer" },
+        "financeWeight": { "type": "integer" },
+        "workWeight": { "type": "integer" },
+        "sleepWeight": { "type": "integer" },
+        "goalsWeight": { "type": "integer" },
+        "dailyWorkTargetMinutes": { "type": "integer" },
+        "dailySleepTargetMinutes": { "type": "integer" },
+        "emergencyFundTarget": { "type": "number" },
+        "savingsTarget": { "type": "number" },
+        "investmentTarget": { "type": "number" },
+        "wealthTarget": { "type": "number" },
+        "fiTargetDate": { "type": "string" },
+        "quietHoursEnabled": { "type": "boolean" },
+        "hiddenWidgets": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "baseCurrency", "darkMode", "createdAt", "updatedAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Daily task with priority, category, status, recurrence, and goal linking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["CAREER", "EDUCATION", "WORK", "FINANCE", "PERSONAL", "HEALTH", "SHOPPING", "TRAVEL", "OTHER"] },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "URGENT"] },
+        "status": { "type": "string", "enum": ["TODO", "IN_PROGRESS", "DONE"] },
+        "dueDateMs": { "type": "integer" },
+        "recurrence": { "type": "string", "enum": ["NONE", "DAILY", "WEEKLY", "MONTHLY"] },
+        "linkedGoalId": { "type": "string" },
+        "reminderEnabled": { "type": "boolean" },
+        "calendarSynced": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "WorkSession": {
+      "title": "WorkSession",
+      "description": "Logged work session with category, duration, and break minutes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "startTimeMs": { "type": "integer" },
+        "endTimeMs": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "breakMinutes": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "durationMinutes", "createdAt", "updatedAt"]
+    },
+    "SleepRecord": {
+      "title": "SleepRecord",
+      "description": "Manual sleep tracking record with duration and quality rating.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateLabel": { "type": "string" },
+        "bedtimeMs": { "type": "integer" },
+        "wakeTimeMs": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "qualityRating": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateLabel", "durationMinutes", "qualityRating", "createdAt", "updatedAt"]
+    },
+    "ShoppingItem": {
+      "title": "ShoppingItem",
+      "description": "Shopping item with estimated vs actual price tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["GROCERIES", "ELECTRONICS", "CLOTHING", "HOUSEHOLD", "PERSONAL", "TECHNOLOGY", "OTHER"] },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "quantity": { "type": "integer" },
+        "estimatedPrice": { "type": "number" },
+        "actualPrice": { "type": "number" },
+        "currency": { "type": "string", "enum": ["GBP", "USD", "LKR"] },
+        "purchased": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "category", "quantity", "purchased", "createdAt", "updatedAt"]
+    },
+    "TravelPlan": {
+      "title": "TravelPlan",
+      "description": "Travel itinerary, budget, accommodation, and packing checklist.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "destination": { "type": "string" },
+        "departureDateMs": { "type": "integer" },
+        "returnDateMs": { "type": "integer" },
+        "transport": { "type": "string" },
+        "accommodation": { "type": "string" },
+        "bookingRef": { "type": "string" },
+        "budget": { "type": "number" },
+        "actualSpent": { "type": "number" },
+        "currency": { "type": "string", "enum": ["GBP", "USD", "LKR"] },
+        "packingNotes": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "destination", "departureDateMs", "createdAt", "updatedAt"]
+    },
+    "CareerGoal": {
+      "title": "CareerGoal",
+      "description": "Career target role, horizon, milestones, and certifications.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "targetRole": { "type": "string" },
+        "horizon": { "type": "string", "enum": ["SHORT", "MEDIUM", "LONG"] },
+        "domain": { "type": "string" },
+        "targetDateMs": { "type": "integer" },
+        "progressPercent": { "type": "integer" },
+        "certificationTarget": { "type": "string" },
+        "projectTarget": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "COMPLETED", "DELAYED"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "targetRole", "horizon", "progressPercent", "status", "createdAt", "updatedAt"]
+    },
+    "CareerSkill": {
+      "title": "CareerSkill",
+      "description": "Career readiness skill competency and proficiency rating.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "targetRole": { "type": "string" },
+        "dimension": { "type": "string", "enum": ["TECHNICAL", "LANGUAGE", "TOOL", "CLOUD", "CERTIFICATION", "EXPERIENCE", "PROJECT", "COMMUNICATION"] },
+        "currentProficiency": { "type": "integer" },
+        "targetProficiency": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ACHIEVED", "LEARNING", "NEEDS_IMPROVEMENT"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "targetRole", "dimension", "currentProficiency", "status", "createdAt", "updatedAt"]
+    },
+    "CourseItem": {
+      "title": "CourseItem",
+      "description": "Course, learning hours, lesson progress, and certification record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "provider": { "type": "string" },
+        "url": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "IN_PROGRESS", "COMPLETED"] },
+        "completedLessons": { "type": "integer" },
+        "totalLessons": { "type": "integer" },
+        "studyHoursLogged": { "type": "number" },
+        "weeklyTargetHours": { "type": "number" },
+        "deadlineMs": { "type": "integer" },
+        "certificationName": { "type": "string" },
+        "certified": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "status", "completedLessons", "totalLessons", "createdAt", "updatedAt"]
+    },
+    "LifeGoal": {
+      "title": "LifeGoal",
+      "description": "Hierarchical life goal and milestone in My Life Roadmap.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["CAREER", "EDUCATION", "FINANCIAL", "INVESTMENT", "PERSONAL", "HEALTH", "TRAVEL", "LIFESTYLE", "OTHER"] },
+        "level": { "type": "string", "enum": ["LONG_TERM", "ANNUAL", "QUARTERLY", "MONTHLY", "WEEKLY"] },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "startDateMs": { "type": "integer" },
+        "targetDateMs": { "type": "integer" },
+        "progressPercent": { "type": "integer" },
+        "targetOutcome": { "type": "string" },
+        "successCriteria": { "type": "string" },
+        "parentGoalId": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "COMPLETED", "DELAYED"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "level", "progressPercent", "status", "createdAt", "updatedAt"]
+    },
+    "FinanceTransaction": {
+      "title": "FinanceTransaction",
+      "description": "Income, expense, budget, or savings entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "txType": { "type": "string", "enum": ["INCOME", "EXPENSE", "SAVING", "BUDGET"] },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["GBP", "USD", "LKR"] },
+        "dateMs": { "type": "integer" },
+        "recurring": { "type": "boolean" },
+        "subscription": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "txType", "title", "category", "amount", "currency", "dateMs", "createdAt", "updatedAt"]
+    },
+    "NetWorthItem": {
+      "title": "NetWorthItem",
+      "description": "Asset, liability, or historical net worth snapshot for Financial Independence Roadmap.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["ASSET", "LIABILITY", "SNAPSHOT"] },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["GBP", "USD", "LKR"] },
+        "recordedDateMs": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemType", "name", "amount", "currency", "recordedDateMs", "createdAt", "updatedAt"]
+    },
+    "InvestmentHolding": {
+      "title": "InvestmentHolding",
+      "description": "Multi-exchange investment purchase/holding across CSE (Sri Lanka), US, and UK markets.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "companyName": { "type": "string" },
+        "stockName": { "type": "string" },
+        "ticker": { "type": "string" },
+        "exchange": { "type": "string", "enum": ["CSE", "US", "UK"] },
+        "purchaseDateMs": { "type": "integer" },
+        "shares": { "type": "number" },
+        "averageBuyPrice": { "type": "number" },
+        "currentPrice": { "type": "number" },
+        "priceSource": { "type": "string", "enum": ["MANUAL", "API", "ESTIMATE"] },
+        "transactionFees": { "type": "number" },
+        "dividendsReceived": { "type": "number" },
+        "realisedPnl": { "type": "number" },
+        "currency": { "type": "string", "enum": ["LKR", "USD", "GBP"] },
+        "priceUpdatedAtMs": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "companyName", "ticker", "exchange", "shares", "averageBuyPrice", "currentPrice", "priceSource", "currency", "createdAt", "updatedAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Job listing & full 12-stage application lifecycle tracker.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "company": { "type": "string" },
+        "category": { "type": "string" },
+        "location": { "type": "string" },
+        "workMode": { "type": "string", "enum": ["REMOTE", "HYBRID", "ONSITE"] },
+        "salaryText": { "type": "string" },
+        "experienceLevel": { "type": "string" },
+        "jobUrl": { "type": "string" },
+        "jobDescription": { "type": "string" },
+        "stage": { "type": "string", "enum": ["DISCOVERED", "SHORTLISTED", "UNDER_REVIEW", "CV_PREPARED", "SUBMITTED", "ASSESSMENT", "INTERVIEW_SCHEDULED", "INTERVIEW_COMPLETED", "SECOND_INTERVIEW", "OFFER", "REJECTED", "WITHDRAWN"] },
+        "applicationDateMs": { "type": "integer" },
+        "deadlineMs": { "type": "integer" },
+        "interviewDateMs": { "type": "integer" },
+        "followUpDateMs": { "type": "integer" },
+        "cvVersion": { "type": "string" },
+        "contactPerson": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "feedback": { "type": "string" },
+        "stageHistory": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "jobTitle", "company", "stage", "workMode", "createdAt", "updatedAt"]
+    },
+    "VisaRecord": {
+      "title": "VisaRecord",
+      "description": "UK Graduate Route (PSW) visa and passport expiry monitor.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "visaType": { "type": "string" },
+        "issueDateMs": { "type": "integer" },
+        "expiryDateMs": { "type": "integer" },
+        "passportExpiryMs": { "type": "integer" },
+        "alertDaysCsv": { "type": "string" },
+        "customDeadlineTitle": { "type": "string" },
+        "customDeadlineDateMs": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "visaType", "expiryDateMs", "createdAt", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app reminder and notification log entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string" },
+        "read": { "type": "boolean" },
+        "priority": { "type": "string", "enum": ["LOW", "NORMAL", "HIGH"] },
+        "scheduledForMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "category", "read", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile, scoring weights, theme, and financial targets."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "Daily task records owned by the user."
+    },
+    "/users/{userId}/workSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/WorkSession" },
+      "description": "Logged working-hour sessions owned by the user."
+    },
+    "/users/{userId}/sleepRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/SleepRecord" },
+      "description": "Manual sleep tracking logs owned by the user."
+    },
+    "/users/{userId}/shoppingItems/{itemId}": {
+      "schema": { "$ref": "#/entities/ShoppingItem" },
+      "description": "Shopping list and purchase history items owned by the user."
+    },
+    "/users/{userId}/travelPlans/{tripId}": {
+      "schema": { "$ref": "#/entities/TravelPlan" },
+      "description": "Travel itineraries and budgets owned by the user."
+    },
+    "/users/{userId}/careerGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/CareerGoal" },
+      "description": "Career target roles and development plans owned by the user."
+    },
+    "/users/{userId}/careerSkills/{skillId}": {
+      "schema": { "$ref": "#/entities/CareerSkill" },
+      "description": "Career readiness skills and proficiency ratings owned by the user."
+    },
+    "/users/{userId}/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/CourseItem" },
+      "description": "Courses, study hours, and certifications owned by the user."
+    },
+    "/users/{userId}/lifeGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/LifeGoal" },
+      "description": "My Life Roadmap hierarchical goals and milestones owned by the user."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/FinanceTransaction" },
+      "description": "Income, expense, savings, and budget records owned by the user."
+    },
+    "/users/{userId}/netWorthItems/{itemId}": {
+      "schema": { "$ref": "#/entities/NetWorthItem" },
+      "description": "Assets, liabilities, and net worth snapshots owned by the user."
+    },
+    "/users/{userId}/investments/{investmentId}": {
+      "schema": { "$ref": "#/entities/InvestmentHolding" },
+      "description": "Multi-market investment holdings across CSE, US, and UK owned by the user."
+    },
+    "/users/{userId}/jobApplications/{appId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Job opportunities and 12-stage applications owned by the user."
+    },
+    "/users/{userId}/visaRecords/{visaId}": {
+      "schema": { "$ref": "#/entities/VisaRecord" },
+      "description": "UK Graduate Route visa and passport records owned by the user."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "User notification center and custom reminders."
+    }
+  }
+}
